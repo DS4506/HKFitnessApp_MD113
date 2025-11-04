@@ -1,24 +1,27 @@
-//
-//  ContentView.swift
-//  HKFitnessAPP
-//
-//  Created by Willie Earl on 10/27/25.
-//
 
 import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
-    }
-}
+        TabView {
+            MonitorView()
+                .tabItem {
+                    Image(systemName: "heart.circle.fill")
+                    Text("Monitor")
+                }
 
-#Preview {
-    ContentView()
+            HistoryView()
+                .tabItem {
+                    Image(systemName: "chart.xyaxis.line")
+                    Text("History")
+                }
+
+            SettingsView()
+                .tabItem {
+                    Image(systemName: "slider.horizontal.3")
+                    Text("Settings")
+                }
+        }
+        .accentColor(.brandAccent)
+    }
 }
